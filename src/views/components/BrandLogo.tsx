@@ -22,7 +22,7 @@ export function BrandLogo({ logoSrc, brandName, className }: BrandLogoProps) {
                 width={74}
                 height={29}
                 className="h-auto w-auto"
-                priority
+                preload
             />
         </Link>
     )

@@ -4,7 +4,7 @@
 
 - Follow the standard `src/` MVVM foldering used in `hoo-wallet` and `nike-storefront`, keeping files consolidated and free of over-fragmentation:
     - `src/models/` — Consolidated immutable `readonly` domain interfaces (`travel.model.ts`) & concrete dataset (`travel.data.ts`).
-    - `src/viewmodels/` — Unified ViewModel class/factory (`travel.viewmodel.ts`) & client-side interactive hooks (`interactive.hooks.ts`).
+    - `src/viewmodels/` — Unified ViewModel class/factory (`travel.viewmodel.ts`) & reactive Nano Stores (`travel.store.ts` using `nanostores` + `@nanostores/react`).
     - `src/views/layouts/` — Shared application shell (`MainLayout.tsx`).
     - `src/views/components/ui/` — Official `coss ui` (`@coss`) Base UI primitives. Never mutate core internals for brand tweaks; extend via composition/variants (OCP).
     - `src/views/components/` — Truly shared reusable components (`ActionButton.tsx`, `BrandLogo.tsx`); co-locate single-use subcomponents inside their parent section.

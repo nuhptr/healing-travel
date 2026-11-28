@@ -9,7 +9,7 @@ Outdoor camping & adventure travel landing page built with **Next.js 16**, **Rea
 ```text
 src/
 ├── models/       # Immutable readonly domain contracts (travel.model.ts) & dataset (travel.data.ts)
-├── viewmodels/   # Presentation ViewModel (travel.viewmodel.ts) & client hooks (interactive.hooks.ts)
+├── viewmodels/   # Presentation ViewModel (travel.viewmodel.ts) & Nano Stores (travel.store.ts)
 ├── views/
 │   ├── layouts/     # Shared shell (MainLayout.tsx)
 │   ├── components/  # Shared UI (ActionButton, BrandLogo) & coss ui primitives (ui/)
