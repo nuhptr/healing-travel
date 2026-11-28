@@ -36,8 +36,8 @@ function FooterColumn({ title, children }: FooterColumnProps) {
  */
 export function FooterSection({ model }: FooterSectionProps) {
     return (
-        <footer id="footer" className="flex-center mb-24">
-            <div className="padding-container max-container flex w-full flex-col gap-14">
+        <footer id="footer" className="flex-center mb-12">
+            <div className="padding-container max-container flex w-full flex-col gap-12">
                 <div className="flex flex-col items-start justify-center gap-[10%] md:flex-row">
                     <BrandLogo
                         logoSrc={model.brandLogoSrc}
