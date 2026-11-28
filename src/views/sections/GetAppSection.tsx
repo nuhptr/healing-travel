@@ -15,12 +15,14 @@ export interface GetAppSectionProps {
  */
 export function GetAppSection({ model }: GetAppSectionProps) {
     return (
-        <section id={model.id} className="flex-center w-full flex-col pb-25">
+        <section
+            id={model.id}
+            className="flex-center max-container padding-container w-full flex-col pb-25">
             <div className="get-app">
-                <div className="z-20 flex w-full flex-1 flex-col items-start justify-center gap-12">
+                <div className="z-20 flex w-full flex-1 flex-col items-start justify-center gap-8">
                     <h2 className="bold-40 lg:bold-64 xl:max-w-80">{model.heading}</h2>
                     <p className="regular-16 text-gray-10">{model.subtitle}</p>
-                    <div className="flex w-full flex-col gap-3 whitespace-normal xl:flex-row">
+                    <div className="flex w-full flex-col gap-3 sm:max-w-md xl:max-w-none xl:flex-row">
                         {model.buttons.map((button) => (
                             <ActionButton
                                 key={button.id}

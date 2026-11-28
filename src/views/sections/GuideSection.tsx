@@ -25,57 +25,58 @@ export function GuideSection({ model }: GuideSectionProps) {
                     <h2 className="bold-40 lg:bold-64 text-gray-90 xl:max-w-97.5">
                         {model.heading}
                     </h2>
-                    <p className="regular-16 leading-loose text-gray-30 xl:max-w-130">
-                        {model.description}
-                    </p>
+                    <p className="regular-16 text-gray-30 xl:max-w-130">{model.description}</p>
                 </div>
             </div>
 
-            <div className="flex-center max-container relative w-full">
-                <Image
-                    src={model.heroImageSrc}
-                    alt={model.heroImageAlt}
-                    width={1440}
-                    height={580}
-                    className="w-full object-cover object-center 2xl:rounded-5xl"
-                />
-
-                <Card className="absolute flex-row gap-3 rounded-3xl border-gray-10 bg-white py-8 pr-7 pl-5 shadow-md md:left-[5%] lg:top-20">
+            <div className="padding-container max-container w-full">
+                <div className="flex-center relative w-full">
                     <Image
-                        src={model.meterIconSrc}
-                        alt=""
-                        aria-hidden="true"
-                        width={16}
-                        height={158}
-                        className="h-full w-auto"
+                        src={model.heroImageSrc}
+                        alt={model.heroImageAlt}
+                        width={1440}
+                        height={580}
+                        className="w-full rounded-3xl object-cover object-center lg:rounded-5xl"
                     />
 
-                    <div className="flex-between flex-col gap-6">
-                        <div className="flex w-full flex-col">
-                            <div className="flex-between w-full gap-6">
-                                <p className="regular-16 text-gray-20">
-                                    {model.routeTrack.destinationLabel}
-                                </p>
-                                <Badge
-                                    variant="success"
-                                    size="lg"
-                                    className="rounded-full font-bold">
-                                    {model.routeTrack.duration}
-                                </Badge>
-                            </div>
-                            <p className="bold-20 mt-2 text-gray-90">
-                                {model.routeTrack.destinationName}
-                            </p>
-                        </div>
+                    <Card className="absolute flex-row gap-3 rounded-3xl border-gray-10 bg-white py-8 pr-7 pl-5 shadow-md md:left-[5%] lg:top-20">
+                        <Image
+                            src={model.meterIconSrc}
+                            alt=""
+                            aria-hidden="true"
+                            width={16}
+                            height={158}
+                            className="h-full w-auto"
+                        />
 
-                        <div className="flex w-full flex-col">
-                            <p className="regular-16 text-gray-20">{model.routeTrack.startLabel}</p>
-                            <h3 className="bold-20 mt-2 whitespace-nowrap text-gray-90">
-                                {model.routeTrack.startName}
-                            </h3>
+                        <div className="flex-between flex-col gap-6">
+                            <div className="flex w-full flex-col">
+                                <div className="flex-between w-full gap-6">
+                                    <p className="regular-16 text-gray-20">
+                                        {model.routeTrack.destinationLabel}
+                                    </p>
+                                    <Badge
+                                        variant="success"
+                                        className="h-auto rounded-full px-3 py-1 text-sm font-bold sm:h-auto">
+                                        {model.routeTrack.duration}
+                                    </Badge>
+                                </div>
+                                <p className="bold-20 mt-2 text-gray-90">
+                                    {model.routeTrack.destinationName}
+                                </p>
+                            </div>
+
+                            <div className="flex w-full flex-col">
+                                <p className="regular-16 text-gray-20">
+                                    {model.routeTrack.startLabel}
+                                </p>
+                                <h3 className="bold-20 mt-2 whitespace-nowrap text-gray-90">
+                                    {model.routeTrack.startName}
+                                </h3>
+                            </div>
                         </div>
-                    </div>
-                </Card>
+                    </Card>
+                </div>
             </div>
         </section>
     )

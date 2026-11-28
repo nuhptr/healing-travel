@@ -40,6 +40,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
         howItWorksOpen,
         setHowItWorksOpen,
     } = useHeroControls()
+
     const { locationCard } = model
 
     return (
@@ -49,7 +50,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
             <div className="hero-map" aria-hidden="true" />
 
             {/* Left copy & actions */}
-            <div className="relative z-20 flex flex-1 flex-col xl:w-1/2">
+            <div className="relative z-20 flex-1 flex-col xl:max-w-1/2">
                 <Image
                     src={model.campIconSrc}
                     alt=""
@@ -59,7 +60,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
                     className="absolute -top-7.5 -left-1.25 w-10 lg:w-12.5"
                 />
 
-                <h1 className="bold-52 lg:bold-88 text-gray-90">{model.headline}</h1>
+                <h1 className="bold-52 lg:bold-88 text-gray-90 w-11/12">{model.headline}</h1>
 
                 <p className="regular-16 mt-6 leading-relaxed text-gray-30 xl:max-w-130">
                     {model.description}
@@ -103,7 +104,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
             </div>
 
             {/* Right floating location telemetry overlay */}
-            <div className="relative flex flex-1 items-start">
+            <div className="relative z-20 flex flex-1 items-start xl:absolute xl:top-20 xl:left-[52%]">
                 {locationCardVisible ? (
                     <Card className="relative z-20 w-67 gap-6 rounded-3xl border-white/10 bg-green-90 text-white shadow-xl">
                         <CardHeader className="px-7 pt-7 pb-0">
@@ -181,6 +182,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
                     <DialogFooter>
                         <DialogClose render={<Button variant="outline" />}>Close</DialogClose>
                         <DialogClose
+                            nativeButton={false}
                             render={
                                 <Button
                                     render={<a href={model.primaryCtaHref} />}

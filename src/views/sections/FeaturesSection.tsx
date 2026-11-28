@@ -64,7 +64,7 @@ export function FeaturesSection({ model }: FeaturesSectionProps) {
                                 <h3 className="bold-20 lg:bold-32 mt-5 capitalize text-gray-90">
                                     {feature.title}
                                 </h3>
-                                <p className="regular-16 mt-5 bg-white/80 text-gray-30 lg:mt-7.5 lg:bg-transparent">
+                                <p className="regular-16 mt-3 bg-white/80 text-gray-30 lg:mt-4 lg:bg-transparent">
                                     {feature.description}
                                 </p>
                             </li>
