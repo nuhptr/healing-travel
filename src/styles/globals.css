@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@import "./utilities.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/**
+ * Design tokens for coss ui (Base UI + Tailwind v4) and Healing Travel brand palette.
+ */
+:root {
+    --background: var(--color-white);
+    --foreground: var(--color-neutral-800);
+    --card: var(--color-white);
+    --card-foreground: var(--color-neutral-800);
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-neutral-800);
+    --primary: #30af5b;
+    --primary-foreground: var(--color-white);
+    --secondary: --alpha(var(--color-black) / 4%);
+    --secondary-foreground: var(--color-neutral-800);
+    --muted: --alpha(var(--color-black) / 4%);
+    --muted-foreground: var(--color-neutral-500);
+    --accent: --alpha(var(--color-black) / 4%);
+    --accent-foreground: var(--color-neutral-800);
+    --destructive: var(--color-red-500);
+    --destructive-foreground: var(--color-red-700);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-700);
+    --success: #30af5b;
+    --success-foreground: #1e7a3d;
+    --warning: var(--color-amber-500);
+    --warning-foreground: var(--color-amber-700);
+    --border: --alpha(var(--color-black) / 10%);
+    --input: --alpha(var(--color-black) / 10%);
+    --ring: #30af5b;
+    --radius: 0.75rem;
+}
+
+@theme inline {
+    /* Semantic coss ui color tokens */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Healing Travel brand palette */
+    --color-green-50: #30af5b;
+    --color-green-90: #292c27;
+    --color-gray-10: #eeeeee;
+    --color-gray-20: #a2a2a2;
+    --color-gray-30: #7b7b7b;
+    --color-gray-50: #585858;
+    --color-gray-90: #141414;
+    --color-orange-50: #ff814c;
+    --color-blue-70: #021639;
+    --color-yellow-50: #fec601;
+
+    /* Typography, breakpoints, sizing & backgrounds */
+    --font-sans: var(--font-aeonik), "Aeonik", ui-sans-serif, system-ui, sans-serif;
+    --breakpoint-xs: 400px;
+    --breakpoint-3xl: 1680px;
+    --breakpoint-4xl: 2200px;
+    --container-10xl: 1512px;
+    --radius-5xl: 40px;
+
+    --background-image-camp-1: url("/images/img-1.png");
+    --background-image-camp-2: url("/images/img-2.png");
+    --background-image-feature-bg: url("/patterns/feature-bg.png");
+    --background-image-pattern: url("/patterns/pattern.png");
+    --background-image-pattern-2: url("/patterns/pattern-bg.png");
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    body {
+        @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    }
+}
