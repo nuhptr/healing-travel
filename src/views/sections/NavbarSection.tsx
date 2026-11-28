@@ -1,11 +1,11 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import type { SubmitEvent } from "react"
 import { MenuIcon, UserIcon } from "lucide-react"
 
 import { cn } from "@lib/utils"
 import type { INavigationModel } from "@models/travel.model"
-import { useNavigationControls } from "@viewmodels/interactive.hooks"
+import { useNavigationStore } from "@viewmodels/travel.store"
 import { ActionButton } from "@views/components/ActionButton"
 import { BrandLogo } from "@views/components/BrandLogo"
 import { Button } from "@views/components/ui/button"
@@ -50,19 +50,16 @@ export function NavbarSection({ model }: NavbarSectionProps) {
         setMobileMenuOpen,
         loginDialogOpen,
         setLoginDialogOpen,
+        loginSubmitted,
         activeKey,
         selectLink,
         openLoginFromDrawer,
-    } = useNavigationControls()
-    const [submitted, setSubmitted] = useState(false)
+        submitLogin,
+    } = useNavigationStore()
 
-    const handleLoginSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const handleLoginSubmit = (event: SubmitEvent<HTMLFormElement>) => {
         event.preventDefault()
-        setSubmitted(true)
-        setTimeout(() => {
-            setSubmitted(false)
-            setLoginDialogOpen(false)
-        }, 900)
+        submitLogin()
     }
 
     return (
@@ -196,7 +193,7 @@ export function NavbarSection({ model }: NavbarSectionProps) {
                                 />
                             </div>
 
-                            {submitted && (
+                            {loginSubmitted && (
                                 <p
                                     role="status"
                                     className="rounded-lg bg-green-50/10 px-3 py-2 text-sm font-medium text-green-50">
@@ -211,7 +208,7 @@ export function NavbarSection({ model }: NavbarSectionProps) {
                             </DialogClose>
                             <Button
                                 type="submit"
-                                loading={submitted}
+                                loading={loginSubmitted}
                                 className="bg-green-90 text-white hover:bg-black">
                                 Sign In
                             </Button>

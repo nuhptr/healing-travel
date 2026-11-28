@@ -4,7 +4,7 @@ import Image from "next/image"
 import { CompassIcon, MapPinIcon, XIcon } from "lucide-react"
 
 import type { IHeroModel } from "@models/travel.model"
-import { useHeroControls } from "@viewmodels/interactive.hooks"
+import { useHeroStore } from "@viewmodels/travel.store"
 import { ActionButton } from "@views/components/ActionButton"
 import { Badge } from "@views/components/ui/badge"
 import { Button } from "@views/components/ui/button"
@@ -39,7 +39,7 @@ export function HeroSection({ model, starIndexes }: HeroSectionProps) {
         restoreLocationCard,
         howItWorksOpen,
         setHowItWorksOpen,
-    } = useHeroControls()
+    } = useHeroStore()
 
     const { locationCard } = model
 
