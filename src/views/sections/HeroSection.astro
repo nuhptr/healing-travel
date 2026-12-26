@@ -1,0 +1,81 @@
+---
+/**
+ * Above-the-fold Hero section rendering static copy, star ratings, and focused React islands
+ * for the interactive CTA buttons / walkthrough dialog and floating camp telemetry card.
+ */
+
+import type { IHeroPresentation } from "@presenters/travel.presenter";
+import { HeroLocationCard } from "@views/components/HeroLocationCard";
+import { HeroActionsIsland } from "@views/sections/HeroActionsIsland";
+
+/** Props contract for the static HeroSection Astro component. */
+export interface Props {
+  readonly presentation: IHeroPresentation;
+}
+
+const { presentation } = Astro.props;
+const { model, starIndexes } = presentation;
+---
+
+<section
+  id={model.id}
+  class="max-container padding-container relative flex flex-col gap-20 py-10 pb-32 md:gap-28 lg:py-20 xl:flex-row"
+>
+  <div class="hero-map" aria-hidden="true"></div>
+
+  <div class="relative z-20 flex-1 flex-col xl:max-w-1/2">
+    <img
+      src={model.campIconSrc}
+      alt=""
+      aria-hidden="true"
+      width="50"
+      height="50"
+      class="absolute -top-7.5 -left-1.25 w-10 lg:w-12.5"
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <h1 class="bold-52 lg:bold-88 w-11/12 text-gray-90">{model.headline}</h1>
+
+    <p class="regular-16 mt-6 leading-relaxed text-gray-30 xl:max-w-130">
+      {model.description}
+    </p>
+
+    <div class="my-11 flex flex-wrap items-center gap-5">
+      <div
+        class="flex items-center gap-2"
+        aria-label={`${model.ratingCount} out of 5 stars`}
+      >
+        {starIndexes.map((starIndex) => (
+          <img
+            data-star-index={starIndex}
+            src="/icons/star.svg"
+            alt=""
+            aria-hidden="true"
+            width="24"
+            height="24"
+            class="size-6"
+            loading="eager"
+          />
+        ))}
+      </div>
+
+      <p class="bold-16 lg:bold-20 text-blue-70">
+        {model.reviewCountText}
+        <span class="regular-16 lg:regular-20 ml-1">{model.reviewLabel}</span>
+      </p>
+    </div>
+
+    <HeroActionsIsland
+      client:load
+      primaryCtaLabel={model.primaryCtaLabel}
+      primaryCtaHref={model.primaryCtaHref}
+      secondaryCtaLabel={model.secondaryCtaLabel}
+      howItWorksSteps={model.howItWorksSteps}
+    />
+  </div>
+
+  <div class="relative z-20 flex flex-1 items-start xl:absolute xl:top-20 xl:left-[52%]">
+    <HeroLocationCard client:load locationCard={model.locationCard} />
+  </div>
+</section>

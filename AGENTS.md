@@ -1,39 +1,43 @@
-# Project Rules (`healing-travel`)
+# Healing Travel — Agent Guidance
 
-## 1. Architecture & Foldering (MVVM + SOLID)
+## Architecture (MVP + SOLID)
 
-- Follow the standard `src/` MVVM foldering used in `hoo-wallet` and `nike-storefront`, keeping files consolidated and free of over-fragmentation:
-    - `src/models/` — Consolidated immutable `readonly` domain interfaces (`travel.model.ts`) & concrete dataset (`travel.data.ts`).
-    - `src/viewmodels/` — Unified ViewModel class/factory (`travel.viewmodel.ts`) & reactive Nano Stores (`travel.store.ts` using `nanostores` + `@nanostores/react`).
-    - `src/views/layouts/` — Shared application shell (`MainLayout.tsx`).
-    - `src/views/components/ui/` — Official `coss ui` (`@coss`) Base UI primitives. Never mutate core internals for brand tweaks; extend via composition/variants (OCP).
-    - `src/views/components/` — Truly shared reusable components (`ActionButton.tsx`, `BrandLogo.tsx`); co-locate single-use subcomponents inside their parent section.
-    - `src/views/sections/` — Domain page sections accepting narrow typed prop slices (ISP).
-    - `src/styles/` — Minimal 2-file Tailwind CSS v4 split (`globals.css` for tokens/base resets, `utilities.css` for `@utility` helpers).
-    - `src/app/` — Thin Next.js App Router composition root wiring ViewModels to Views.
-- Use path aliases (`@models/*`, `@viewmodels/*`, `@views/*`, `@styles/*`, `@lib/*`, `@/*`) in `tsconfig.json` without deprecated `baseUrl`.
+This project is an **Astro 7 + React 19 Islands + Tailwind CSS v4** static web application structured with **MVP (Model–View–Presenter)** and strict SOLID boundaries.
 
-## 2. Tailwind CSS v4 Canonical Class Rules
+```text
+src/
+├── lib/          # Pure utility helpers (`class-names.ts`)
+├── models/       # Immutable domain contracts (`*.model.ts`) & concrete datasets (`*.data.ts`)
+├── presenters/   # Presentation mappers (`travel.presenter.ts`) & Nano Store reactive presenters
+├── styles/       # Tailwind CSS v4 tokens (`globals.css`), fonts (`fonts.css`), utilities (`utilities.css`)
+├── views/
+│   ├── layouts/     # Base HTML shell (`MainLayout.astro`)
+│   ├── components/  # Static Astro UI & focused React island dialogs/cards
+│   └── sections/    # Zero-JS Astro sections & thin React island sections
+└── pages/        # Thin composition root (`index.astro`) wiring Presenter to Views
+```
 
-- **Always prefer canonical Tailwind CSS v4 classes** over arbitrary bracket values whenever a canonical equivalent exists:
-    - Use dynamic spacing scale values (`w-67`, `h-85`, `max-w-130`, `pb-25`, `-top-7.5`, `-left-1.25`, `lg:mt-7.5`) instead of pixel brackets (`w-[268px]`, `h-[340px]`, `max-w-[520px]`, `pb-[100px]`, `top-[-30px]`, `left-[-5px]`, `lg:mt-[30px]`).
-    - Use native fractional width/position utilities (`lg:w-3/5`) instead of percentage brackets (`lg:w-[60%]`).
-    - Use native transform utilities (`rotate-15`) instead of degree brackets (`rotate-[15deg]`).
-    - Declare reusable custom utilities in `src/styles/utilities.css` using `@utility <name>` (never `@layer utilities { .name }` when responsive prefixes or `@apply` are needed).
+### Layer Contracts
 
-## 3. Code Formatting (Prettier — VS Code Settings)
+- **Models (`@models/*`)**: Pure TypeScript interfaces and readonly datasets. Exposes `ITravelSiteRepository` (DIP) implemented by `StaticTravelSiteRepository`.
+- **Presenters (`@presenters/*`)**: `TravelPresenter` transforms repository data into narrow, view-ready presentation slices (ISP) and resolves visual mappings (OCP). Reactive islands subscribe to `$navigationStore` and `$heroStore` via `useNavigationPresenter()` and `useHeroPresenter()`.
+- **Views (`@views/*`)**: Passive Astro templates and React islands. Zero hardcoded domain datasets in views; interactive hydration is scoped strictly to `NavbarIsland`, `HeroActionsIsland`, and `HeroLocationCard`.
 
-- All TypeScript, JavaScript, CSS, JSON, and Markdown files **must** be formatted with Prettier using `.prettierrc.json` (synced with VS Code User Prettier settings):
-    - `tabWidth`: `4`
-    - `printWidth`: `100`
-    - `semi`: `false`
-    - `singleQuote`: `false`
-    - `jsxSingleQuote`: `false`
-    - `bracketSameLine`: `true`
-    - `htmlWhitespaceSensitivity`: `"ignore"`
-- Run `npm run format` (or `npx prettier --write .`) after editing files, and verify with `npm run format:check`, `npm run typecheck`, `npm run lint`, and `npm run build`.
+## Coding Standards
 
-## 4. UI Framework & Documentation
+- **File Length**: Keep every hand-written source file `<= 100` lines (strict ceiling `< 120` lines).
+- **Naming**: Never use single-character or abbreviated variable/parameter names. Always use full descriptive identifiers.
+- **Documentation**: Add `/** ... */` JSDoc comments explaining the use-case on every exported interface, class, method, function, component, and Astro frontmatter.
+- **Styling**: Use Tailwind CSS v4 canonical utility classes (`size-*`, `shrink-0`, semantic tokens in `@theme inline`).
+- **Environment & Security**: Manage environment variables via `varlock` (`.env.schema`). Keep OWASP headers in `vercel.json` and AI crawler disallow rules in `public/robots.txt`.
 
-- Use **`coss ui`** (`https://coss.com/ui/docs`, `@coss` registry) primitives installed under `src/views/components/ui/`.
-- Document modules, interfaces, classes, factories, hooks, components, and helper functions with JSDoc (`/** ... */`).
+## Verification Commands
+
+Use **Bun** as the package manager:
+
+- `bun run dev` — start local Astro dev server
+- `bun run check` — run `astro check && tsc --noEmit`
+- `bun run build` — build static output to `dist/`
+- `bun run preview` — preview production build locally
+- `bun run format` / `bun run format:check` — format or check with Prettier
+- `bun run security:audit` — run `bun audit`

@@ -1,0 +1,40 @@
+---
+/**
+ * Base HTML document layout providing SEO metadata, global Tailwind styles,
+ * interactive navigation header island, main landmark slot, and static site footer.
+ */
+
+import "@styles/globals.css";
+
+import type { IFooterModel, INavigationModel } from "@models/travel.model";
+import type { ISeoMetadata } from "@presenters/travel.presenter";
+import FooterSection from "@views/sections/FooterSection.astro";
+import { NavbarIsland } from "@views/sections/NavbarIsland";
+
+/** Props contract for the MainLayout base Astro shell. */
+export interface Props {
+  readonly seoMetadata: ISeoMetadata;
+  readonly navigationModel: INavigationModel;
+  readonly footerModel: IFooterModel;
+}
+
+const { seoMetadata, navigationModel, footerModel } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{seoMetadata.title}</title>
+    <meta name="description" content={seoMetadata.description} />
+  </head>
+  <body>
+    <NavbarIsland client:load navigationModel={navigationModel} />
+    <main class="relative overflow-hidden">
+      <slot />
+    </main>
+    <FooterSection footerModel={footerModel} />
+  </body>
+</html>

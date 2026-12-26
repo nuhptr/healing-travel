@@ -1,0 +1,84 @@
+---
+/**
+ * Zero-JS trail guide editorial section with scenic boat visual and floating white
+ * route-progress card displaying destination duration and starting trailhead.
+ */
+
+import type { IGuideModel } from "@models/travel.model";
+
+/** Props contract for the static GuideSection Astro component. */
+export interface Props {
+  readonly guideModel: IGuideModel;
+}
+
+const { guideModel } = Astro.props;
+---
+
+<section id={guideModel.id} class="flex-center flex-col">
+  <div class="padding-container max-container w-full pb-24">
+    <img
+      src={guideModel.campIconSrc}
+      alt=""
+      aria-hidden="true"
+      width="50"
+      height="50"
+      loading="lazy"
+      decoding="async"
+    />
+    <p class="regular-18 -mt-1 mb-3 uppercase text-green-50">{guideModel.eyebrow}</p>
+    <div class="flex flex-wrap justify-between gap-5 lg:gap-10">
+      <h2 class="bold-40 lg:bold-64 text-gray-90 xl:max-w-97.5">{guideModel.heading}</h2>
+      <p class="regular-16 text-gray-30 xl:max-w-130">{guideModel.description}</p>
+    </div>
+  </div>
+
+  <div class="padding-container max-container w-full">
+    <div class="flex-center relative w-full">
+      <img
+        src={guideModel.heroImageSrc}
+        alt={guideModel.heroImageAlt}
+        width="1440"
+        height="580"
+        class="w-full rounded-3xl object-cover object-center lg:rounded-5xl"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <div class="absolute flex flex-row gap-3 rounded-3xl border border-gray-10 bg-white py-8 pr-7 pl-5 shadow-md md:left-[5%] lg:top-20">
+        <img
+          src={guideModel.meterIconSrc}
+          alt=""
+          aria-hidden="true"
+          width="16"
+          height="158"
+          class="h-full w-auto"
+          loading="lazy"
+          decoding="async"
+        />
+
+        <div class="flex-between flex-col gap-6">
+          <div class="flex w-full flex-col">
+            <div class="flex-between w-full gap-6">
+              <p class="regular-16 text-gray-20">
+                {guideModel.routeTrack.destinationLabel}
+              </p>
+              <span class="rounded-full bg-green-50/15 px-3 py-1 text-sm font-bold text-green-50">
+                {guideModel.routeTrack.duration}
+              </span>
+            </div>
+            <p class="bold-20 mt-2 text-gray-90">
+              {guideModel.routeTrack.destinationName}
+            </p>
+          </div>
+
+          <div class="flex w-full flex-col">
+            <p class="regular-16 text-gray-20">{guideModel.routeTrack.startLabel}</p>
+            <h3 class="bold-20 mt-2 whitespace-nowrap text-gray-90">
+              {guideModel.routeTrack.startName}
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,35 +1,53 @@
 # Healing Travel
 
-Outdoor camping & adventure travel landing page built with **Next.js 16**, **React 19**, **Tailwind CSS v4**, **coss ui** (`@base-ui/react`), **Aeonik** local typography, and **MVVM + SOLID** architecture.
+A static-first outdoor camping and trail-guide landing page built with **Astro 7**, **React 19 Islands**, **Tailwind CSS v4**, and **Nano Stores**, architected with **Model–View–Presenter (MVP)** and SOLID principles.
 
-![Healing Travel Preview](https://github.com/nuhptr/travel-website-uiux/assets/50306963/3ce19acf-464e-48f3-a506-492a6a719c98)
+All content sections (`Camp`, `Guide`, `Features`, `GetApp`, and `Footer`) compile to zero-JS HTML/CSS, while interactive UI flows—navigation drawer, member sign-in modal, route telemetry card, and onboarding walkthrough—hydrate selectively as lightweight React islands.
 
-## Architecture
+## Architecture Overview
 
-```text
-src/
-├── models/       # Immutable readonly domain contracts (travel.model.ts) & dataset (travel.data.ts)
-├── viewmodels/   # Presentation ViewModel (travel.viewmodel.ts) & Nano Stores (travel.store.ts)
-├── views/
-│   ├── layouts/     # Shared shell (MainLayout.tsx)
-│   ├── components/  # Shared UI (ActionButton, BrandLogo) & coss ui primitives (ui/)
-│   └── sections/    # Domain page sections (Navbar, Hero, Camp, Guide, Features, GetApp, Footer)
-├── styles/       # Minimal 2-file Tailwind CSS v4 split (globals.css, utilities.css)
-└── app/          # Thin Next.js App Router composition root & Aeonik local fonts
-```
+| Directory               | Responsibility                                               | Key Modules                                                                                                                                                         |
+| ----------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/models/`           | Immutable domain contracts & static repository               | `travel.model.ts`, `navigation.data.ts`, `camp-guide.data.ts`, `hero-features.data.ts`                                                                              |
+| `src/presenters/`       | Presentation mappers & reactive Nano Stores                  | `travel.presenter.ts`, `navigation.presenter.ts`, `hero.presenter.ts`                                                                                               |
+| `src/views/layouts/`    | Base HTML document shell & SEO metadata                      | `MainLayout.astro`                                                                                                                                                  |
+| `src/views/sections/`   | Zero-JS Astro sections & interactive islands                 | `HeroSection.astro`, `CampSection.astro`, `GuideSection.astro`, `FeaturesSection.astro`, `GetAppSection.astro`, `FooterSection.astro`, `NavbarIsland.tsx`           |
+| `src/views/components/` | Reusable UI primitives & accessible Base UI modals           | `BrandLogo.astro`, `ActionLink.astro`, `ActionButton.tsx`, `ModalFrame.tsx`, `MobileDrawer.tsx`, `LoginDialog.tsx`, `WalkthroughDialog.tsx`, `HeroLocationCard.tsx` |
+| `src/styles/`           | Tailwind CSS v4 tokens, local Aeonik `@font-face`, utilities | `globals.css`, `fonts.css`, `utilities.css`                                                                                                                         |
+| `src/pages/`            | Thin composition root binding Presenter to Views             | `index.astro`                                                                                                                                                       |
 
-## Getting Started
+## Prerequisites
+
+- **Node.js** `>= 26.0.0`
+- **Bun** `>= 1.3`
+
+## Commands
 
 ```bash
+# Install dependencies
 bun install
+
+# Start development server
 bun run dev
+
+# Run Astro & TypeScript diagnostics
+bun run check
+
+# Build static production site
+bun run build
+
+# Preview production build locally
+bun run preview
+
+# Check or apply Prettier formatting
+bun run format:check
+bun run format
+
+# Audit dependencies
+bun run security:audit
 ```
 
-## Scripts
+## Configuration & Security
 
-- `npm run dev` — Start development server
-- `npm run build` — Build static production export
-- `npm run lint` — Run ESLint
-- `npm run typecheck` — Run TypeScript type checks
-- `npm run format` — Format codebase with Prettier
-- `npm run format:check` — Verify Prettier formatting
+- **Environment Schema**: Defined in `.env.schema` using [Varlock](https://varlock.dev). Keep local overrides in `.env` (gitignored).
+- **Security Headers & Crawlers**: OWASP HTTP security headers (`CSP`, `HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) are configured in `vercel.json`, and AI scraper disallow rules are declared in `public/robots.txt`.

@@ -1,0 +1,50 @@
+---
+/**
+ * Zero-JS call-to-action banner inviting visitors to download Healing Travel on iOS and Android.
+ * Uses static ActionLink buttons for zero client-side JavaScript overhead.
+ */
+
+import type { IGetAppModel } from "@models/travel.model";
+import ActionLink from "@views/components/ActionLink.astro";
+
+/** Props contract for the static GetAppSection Astro component. */
+export interface Props {
+  readonly getAppModel: IGetAppModel;
+}
+
+const { getAppModel } = Astro.props;
+---
+
+<section
+  id={getAppModel.id}
+  class="flex-center max-container padding-container w-full flex-col pb-25"
+>
+  <div class="get-app">
+    <div class="z-20 flex w-full flex-1 flex-col items-start justify-center gap-8">
+      <h2 class="bold-40 lg:bold-64 xl:max-w-80">{getAppModel.heading}</h2>
+      <p class="regular-16 text-gray-10">{getAppModel.subtitle}</p>
+      <div class="flex w-full flex-col gap-3 sm:max-w-md xl:max-w-none xl:flex-row">
+        {getAppModel.buttons.map((storeButton) => (
+          <ActionLink
+            title={storeButton.title}
+            href={storeButton.href}
+            iconSrc={storeButton.iconSrc}
+            tone={storeButton.variant === "white" ? "white" : "darkOutline"}
+            fullWidth
+          />
+        ))}
+      </div>
+    </div>
+
+    <div class="flex flex-1 items-center justify-end">
+      <img
+        src={getAppModel.phonesImageSrc}
+        alt="Healing Travel iOS and Android app screens"
+        width="550"
+        height="870"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </div>
+</section>

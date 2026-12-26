@@ -1,0 +1,36 @@
+---
+/**
+ * Thin MVP composition root for the Healing Travel landing page.
+ * Instantiates `TravelPresenter` and passes narrow presentation slices to each passive View.
+ */
+
+import { createTravelPresenter } from "@presenters/travel.presenter";
+import MainLayout from "@views/layouts/MainLayout.astro";
+import CampSection from "@views/sections/CampSection.astro";
+import FeaturesSection from "@views/sections/FeaturesSection.astro";
+import GetAppSection from "@views/sections/GetAppSection.astro";
+import GuideSection from "@views/sections/GuideSection.astro";
+import HeroSection from "@views/sections/HeroSection.astro";
+
+const travelPresenter = createTravelPresenter();
+const seoMetadata = travelPresenter.presentSeoMetadata();
+const navigationModel = travelPresenter.presentNavigation();
+const footerModel = travelPresenter.presentFooter();
+const heroPresentation = travelPresenter.presentHero();
+const campModel = travelPresenter.presentCamp();
+const guideModel = travelPresenter.presentGuide();
+const featuresPresentation = travelPresenter.presentFeatures();
+const getAppModel = travelPresenter.presentGetApp();
+---
+
+<MainLayout
+  seoMetadata={seoMetadata}
+  navigationModel={navigationModel}
+  footerModel={footerModel}
+>
+  <HeroSection presentation={heroPresentation} />
+  <CampSection campModel={campModel} />
+  <GuideSection guideModel={guideModel} />
+  <FeaturesSection presentation={featuresPresentation} />
+  <GetAppSection getAppModel={getAppModel} />
+</MainLayout>
