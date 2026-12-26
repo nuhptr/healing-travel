@@ -1,0 +1,100 @@
+---
+/**
+ * Zero-JS multi-column site footer with brand identity, navigation groups,
+ * contact links, social channels, horizontal divider, and copyright notice.
+ */
+
+import type { IFooterModel } from "@models/travel.model";
+import BrandLogo from "@views/components/BrandLogo.astro";
+
+/** Props contract for the static FooterSection Astro component. */
+export interface Props {
+  readonly footerModel: IFooterModel;
+}
+
+const { footerModel } = Astro.props;
+---
+
+<footer id="footer" class="section-defer flex-center mb-12">
+  <div class="padding-container max-container flex w-full flex-col gap-12">
+    <div class="flex flex-col items-start justify-center gap-[10%] md:flex-row">
+      <BrandLogo
+        logoSrc={footerModel.brandLogoSrc}
+        brandName={footerModel.brandName}
+        className="mb-10"
+      />
+
+      <div class="flex w-full flex-wrap gap-10 sm:justify-between md:flex-1">
+        {footerModel.columns.map((footerColumn) => (
+          <div class="flex flex-col gap-5">
+            <h3 class="bold-18 whitespace-nowrap text-gray-90">{footerColumn.title}</h3>
+            <ul class="regular-14 flex flex-col gap-4 text-gray-30">
+              {footerColumn.links.map((columnLink) => (
+                <li>
+                  <a href={columnLink.href} class="transition-colors hover:text-gray-90">
+                    {columnLink.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div class="flex flex-col gap-5">
+          <h3 class="bold-18 whitespace-nowrap text-gray-90">
+            {footerModel.contact.title}
+          </h3>
+          <div class="flex flex-col gap-4">
+            {footerModel.contact.items.map((contactItem) => (
+              <a
+                href={contactItem.href}
+                class="flex gap-4 transition-colors hover:text-gray-90 md:flex-col lg:flex-row"
+              >
+                <span class="regular-14 whitespace-nowrap text-gray-30">
+                  {contactItem.label}:
+                </span>
+                <span class="medium-14 whitespace-nowrap text-blue-70">
+                  {contactItem.value}
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <h3 class="bold-18 whitespace-nowrap text-gray-90">
+            {footerModel.socials.title}
+          </h3>
+          <ul class="regular-14 flex gap-4">
+            {footerModel.socials.links.map((socialLink) => (
+              <li>
+                <a
+                  href={socialLink.href}
+                  aria-label={socialLink.name}
+                  class="inline-flex rounded-full p-1 transition-opacity hover:opacity-75"
+                >
+                  <img
+                    src={socialLink.iconSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width="24"
+                    height="24"
+                    class="size-6"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="h-px w-full border-0 bg-gray-20/40" />
+
+    <p class="regular-14 w-full text-center text-gray-30">
+      &copy; {footerModel.copyright}
+    </p>
+  </div>
+</footer>

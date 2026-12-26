@@ -1,0 +1,76 @@
+---
+/**
+ * Zero-JS product features showcase with tilted mobile preview and two-column grid.
+ * Consumes pre-resolved badge surface classes directly from `IFeaturesPresentation` (DIP/OCP).
+ */
+
+import type { IFeaturesPresentation } from "@presenters/travel.presenter";
+
+/** Props contract for the static FeaturesSection Astro component. */
+export interface Props {
+  readonly presentation: IFeaturesPresentation;
+}
+
+const { presentation } = Astro.props;
+const { model, items } = presentation;
+---
+
+<section
+  id={model.id}
+  class="section-defer flex-center flex-col overflow-hidden bg-feature-bg bg-center bg-no-repeat py-24"
+>
+  <div class="max-container padding-container relative flex w-full justify-end">
+    <div class="flex flex-1 lg:min-h-225">
+      <img
+        src={model.phoneImageSrc}
+        alt="Healing Travel mobile offline map preview"
+        width="440"
+        height="1000"
+        class="feature-phone"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="z-20 flex w-full flex-col lg:w-3/5">
+      <div class="relative">
+        <img
+          src={model.campIconSrc}
+          alt=""
+          aria-hidden="true"
+          width="50"
+          height="50"
+          class="absolute -top-7 -left-1.25 w-10 lg:w-12.5"
+          loading="lazy"
+          decoding="async"
+        />
+        <h2 class="bold-40 lg:bold-64 text-gray-90">{model.heading}</h2>
+      </div>
+
+      <ul class="mt-10 grid gap-10 md:grid-cols-2 lg:mt-20 lg:gap-20">
+        {items.map((featureEntry) => (
+          <li class="flex w-full flex-1 flex-col items-start">
+            <div class:list={["rounded-full p-4 lg:p-7", featureEntry.badgeSurfaceClass]}>
+              <img
+                src={featureEntry.item.iconSrc}
+                alt=""
+                aria-hidden="true"
+                width="28"
+                height="28"
+                class="size-7"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="bold-20 lg:bold-32 mt-5 capitalize text-gray-90">
+              {featureEntry.item.title}
+            </h3>
+            <p class="regular-16 mt-3 bg-white/80 text-gray-30 lg:mt-4 lg:bg-transparent">
+              {featureEntry.item.description}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

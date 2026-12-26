@@ -1,0 +1,33 @@
+---
+/**
+ * Static brand identity logo linking back to the Healing Travel home page.
+ * Used in the site footer and static Astro chrome where zero client JavaScript is required.
+ */
+
+/** Props contract for the static BrandLogo Astro component. */
+export interface Props {
+  readonly logoSrc: string;
+  readonly brandName: string;
+  readonly className?: string;
+}
+
+const { logoSrc, brandName, className } = Astro.props;
+---
+
+<a
+  href="/"
+  aria-label={`${brandName} Home`}
+  class:list={[
+    "inline-flex items-center focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-50",
+    className,
+  ]}
+>
+  <img
+    src={logoSrc}
+    alt={`${brandName} Logo`}
+    width="74"
+    height="29"
+    class="h-auto w-auto"
+    loading="eager"
+  />
+</a>

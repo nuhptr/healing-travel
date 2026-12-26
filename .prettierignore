@@ -1,5 +1,6 @@
-.next
-out
-node_modules
+node_modules/
+dist/
+.astro/
+*.lock
 bun.lock
-next-env.d.ts
+public/

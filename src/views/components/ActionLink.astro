@@ -1,0 +1,62 @@
+---
+/**
+ * Zero-JS brand call-to-action anchor styled consistently with ActionButton tones.
+ * Used in static Astro sections such as GetAppSection for store download links.
+ */
+
+/** Supported visual tone variants for brand action links (OCP). */
+export type ActionLinkTone = "green" | "dark" | "white" | "whiteText" | "darkOutline";
+
+/** Props contract for the static ActionLink Astro component. */
+export interface Props {
+  readonly title: string;
+  readonly href: string;
+  readonly iconSrc?: string;
+  readonly tone?: ActionLinkTone;
+  readonly fullWidth?: boolean;
+  readonly className?: string;
+}
+
+const toneClassMap: Record<ActionLinkTone, string> = {
+  green: "border-green-50 bg-green-50 px-8 py-4 text-white hover:bg-green-50/90",
+  dark: "min-h-12 border-green-90 bg-green-90 px-7 py-3 text-white hover:bg-black sm:min-h-12",
+  white: "border-white bg-white px-8 py-4 text-green-50 hover:bg-gray-10",
+  whiteText: "border-transparent bg-white px-8 py-4 text-gray-90 hover:bg-gray-10",
+  darkOutline:
+    "border-gray-20 bg-green-90 px-8 py-4 text-white hover:border-white hover:bg-black",
+};
+
+const {
+  title,
+  href,
+  iconSrc,
+  tone = "green",
+  fullWidth = false,
+  className,
+} = Astro.props;
+const resolvedToneClasses = toneClassMap[tone];
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex min-h-13 items-center justify-center gap-3 rounded-full border text-base font-bold transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-50 sm:min-h-14",
+    resolvedToneClasses,
+    fullWidth && "w-full shrink flex-1",
+    className,
+  ]}
+>
+  {iconSrc && (
+    <img
+      src={iconSrc}
+      alt=""
+      aria-hidden="true"
+      width="24"
+      height="24"
+      class="size-6 shrink-0"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+  <span class="bold-16 whitespace-nowrap">{title}</span>
+</a>
