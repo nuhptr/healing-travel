@@ -1,6 +1,11 @@
 /**
  * Layout containers, typography scale, and domain section utilities (Tailwind CSS v4).
  */
+@utility section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 @utility hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

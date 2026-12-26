@@ -67,7 +67,7 @@ const { model, starIndexes } = presentation;
     </div>
 
     <HeroActionsIsland
-      client:load
+      client:idle
       primaryCtaLabel={model.primaryCtaLabel}
       primaryCtaHref={model.primaryCtaHref}
       secondaryCtaLabel={model.secondaryCtaLabel}
@@ -76,6 +76,6 @@ const { model, starIndexes } = presentation;
   </div>
 
   <div class="relative z-20 flex flex-1 items-start xl:absolute xl:top-20 xl:left-[52%]">
-    <HeroLocationCard client:load locationCard={model.locationCard} />
+    <HeroLocationCard client:idle locationCard={model.locationCard} />
   </div>
 </section>

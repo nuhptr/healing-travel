@@ -27,11 +27,25 @@ const { seoMetadata, navigationModel, footerModel } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="preload"
+      href="/fonts/Aeonik-Regular.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Aeonik-Bold.otf"
+      as="font"
+      type="font/otf"
+      crossorigin
+    />
     <title>{seoMetadata.title}</title>
     <meta name="description" content={seoMetadata.description} />
   </head>
   <body>
-    <NavbarIsland client:load navigationModel={navigationModel} />
+    <NavbarIsland client:idle navigationModel={navigationModel} />
     <main class="relative overflow-hidden">
       <slot />
     </main>
