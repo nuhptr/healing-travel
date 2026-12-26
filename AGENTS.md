@@ -6,8 +6,9 @@ This project is an **Astro 7 + React 19 Islands + Tailwind CSS v4** static web a
 
 ```text
 src/
+├── data/         # Concrete datasets (`*.data.ts`) & static repository implementation
 ├── lib/          # Pure utility helpers (`class-names.ts`)
-├── models/       # Immutable domain contracts (`*.model.ts`) & concrete datasets (`*.data.ts`)
+├── models/       # Immutable domain contracts & repository interfaces (`*.model.ts`)
 ├── presenters/   # Presentation mappers (`travel.presenter.ts`) & Nano Store reactive presenters
 ├── styles/       # Tailwind CSS v4 tokens (`globals.css`), fonts (`fonts.css`), utilities (`utilities.css`)
 ├── views/
@@ -19,7 +20,8 @@ src/
 
 ### Layer Contracts
 
-- **Models (`@models/*`)**: Pure TypeScript interfaces and readonly datasets. Exposes `ITravelSiteRepository` (DIP) implemented by `StaticTravelSiteRepository`.
+- **Models (`@models/*`)**: Pure TypeScript domain interfaces and repository contracts (`ITravelSiteRepository`).
+- **Data (`@data/*`)**: Concrete immutable datasets and `StaticTravelSiteRepository` implementing `ITravelSiteRepository` (DIP).
 - **Presenters (`@presenters/*`)**: `TravelPresenter` transforms repository data into narrow, view-ready presentation slices (ISP) and resolves visual mappings (OCP). Reactive islands subscribe to `$navigationStore` and `$heroStore` via `useNavigationPresenter()` and `useHeroPresenter()`.
 - **Views (`@views/*`)**: Passive Astro templates and React islands. Zero hardcoded domain datasets in views; interactive hydration is scoped strictly to `NavbarIsland`, `HeroActionsIsland`, and `HeroLocationCard`.
 

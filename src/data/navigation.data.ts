@@ -1,4 +1,4 @@
-import type { IFooterModel, INavigationModel } from "./navigation.model";
+import type { IFooterModel, INavigationModel } from "@models/navigation.model";
 
 /** Concrete navigation bar dataset for the Healing Travel header and mobile drawer. */
 export const NAVIGATION_DATA: INavigationModel = {

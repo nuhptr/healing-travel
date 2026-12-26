@@ -1,4 +1,4 @@
-import type { IFeaturesModel, IGetAppModel, IHeroModel } from "./landing.model";
+import type { IFeaturesModel, IGetAppModel, IHeroModel } from "@models/landing.model";
 
 /** Concrete hero section dataset backing the primary landing headline and location card. */
 export const HERO_DATA: IHeroModel = {

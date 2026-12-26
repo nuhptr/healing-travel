@@ -4,6 +4,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {
+      "@data/*": ["./src/data/*"],
       "@models/*": ["./src/models/*"],
       "@presenters/*": ["./src/presenters/*"],
       "@views/*": ["./src/views/*"],

@@ -1,4 +1,8 @@
-import type { ICampParticipant, ICampSectionModel, IGuideModel } from "./landing.model";
+import type {
+  ICampParticipant,
+  ICampSectionModel,
+  IGuideModel,
+} from "@models/landing.model";
 
 const CAMP_PARTICIPANTS: readonly ICampParticipant[] = [
   {

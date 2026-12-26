@@ -1,4 +1,4 @@
-import { StaticTravelSiteRepository } from "@models/travel.data";
+import { StaticTravelSiteRepository } from "@data/travel.data";
 import type {
   FeatureAccentVariant,
   ICampSectionModel,

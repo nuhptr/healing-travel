@@ -6,7 +6,7 @@ import {
   HERO_DATA,
 } from "./landing.data";
 import { FOOTER_DATA, NAVIGATION_DATA } from "./navigation.data";
-import type { ITravelSiteModel, ITravelSiteRepository } from "./travel.model";
+import type { ITravelSiteModel, ITravelSiteRepository } from "@models/travel.model";
 
 /**
  * Concrete Healing Travel dataset backing navigation, footer, and all landing sections.
